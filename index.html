@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMAFH WEBTECH - Premium Studio</title>
+    <style>
+        /* Base & Reset */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #040914; color: #f8fafc; line-height: 1.6; overflow-x: hidden; }
+        
+        /* Smooth Scrolling */
+        html { scroll-behavior: smooth; }
+
+        /* Offset for sticky header */
+        section, .category-container { scroll-margin-top: 100px; }
+
+        /* --- NAVIGATION BAR --- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 5%; background: rgba(4, 9, 20, 0.95);
+            backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .logo { font-size: 1.5rem; font-weight: 900; letter-spacing: 1px; color: #38bdf8; text-transform: uppercase; }
+        .logo span { color: #fff; }
+        
+        .nav-links { display: flex; gap: 25px; align-items: center; }
+        .nav-links a { color: #cbd5e1; text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: #38bdf8; }
+        
+        .hire-btn {
+            background: linear-gradient(90deg, #38bdf8, #818cf8); color: #040914;
+            padding: 10px 24px; border-radius: 30px; text-decoration: none; font-weight: bold; font-size: 0.9rem;
+        }
+        
+        .mobile-hire { display: none; } /* Mobile wala button PC par hide */
+
+        /* Hamburger Icon (PC pe hide rahega) */
+        .hamburger { display: none; flex-direction: column; cursor: pointer; gap: 5px; z-index: 1001; }
+        .hamburger span { width: 25px; height: 3px; background-color: #38bdf8; border-radius: 3px; transition: 0.3s; }
+
+        /* --- SECTION HEADINGS --- */
+        h2 { text-align: center; font-size: 2.5rem; margin-bottom: 40px; color: #f8fafc; text-transform: uppercase; letter-spacing: 2px; }
+        h2 span { color: #38bdf8; }
+
+        /* --- 1. HERO SECTION --- */
+        .hero {
+            display: flex; align-items: center; justify-content: space-between;
+            min-height: 85vh; padding: 0 5%; position: relative; overflow: hidden;
+        }
+        .hero-content { flex: 1; max-width: 600px; z-index: 10; }
+        .hero-content h1 { font-size: 4.5rem; line-height: 1.1; font-weight: 900; margin-bottom: 20px; }
+        .hero-content h1 .highlight { color: #38bdf8; }
+        .hero-content p { color: #94a3b8; font-size: 1.2rem; margin-bottom: 35px; max-width: 500px; }
+        .explore-btn {
+            display: inline-block; background: #2563eb; color: #fff;
+            padding: 15px 35px; border-radius: 10px; font-weight: bold; font-size: 1.1rem; text-decoration: none;
+        }
+
+        /* Floating Artist Cards (PC SETTING - UNTOUCHED) */
+        .hero-visuals {
+            flex: 1; position: relative; height: 500px;
+            display: flex; justify-content: center; align-items: center;
+        }
+        .glow-bg {
+            position: absolute; width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(56,189,248,0.2) 0%, rgba(4,9,20,0) 70%); z-index: 1;
+        }
+        .floating-card {
+            position: absolute; width: 140px; height: 180px;
+            border-radius: 15px; overflow: hidden; border: 2px solid rgba(56, 189, 248, 0.5);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); z-index: 2; background: #1e293b;
+        }
+        .floating-card img { width: 100%; height: 100%; object-fit: cover; }
+        .card-label {
+            position: absolute; bottom: 0; width: 100%; background: #0b1120;
+            color: #38bdf8; text-align: center; padding: 5px 0; font-size: 0.75rem; font-weight: bold;
+        }
+        
+        .card-1 { top: 10%; left: 20%; transform: rotate(-10deg); animation: float 5s ease-in-out infinite; }
+        .card-2 { top: 35%; right: 15%; width: 160px; height: 200px; transform: rotate(5deg); animation: float 7s ease-in-out infinite reverse; border-color: #f8fafc; }
+        .card-3 { bottom: 10%; left: 30%; transform: rotate(-5deg); animation: float 5s ease-in-out infinite; }
+        @keyframes float {
+            0% { transform: translateY(0) rotate(var(--rot)); }
+            50% { transform: translateY(-15px) rotate(var(--rot)); }
+            100% { transform: translateY(0) rotate(var(--rot)); }
+        }
+        .card-1 { --rot: -10deg; } .card-2 { --rot: 5deg; } .card-3 { --rot: -5deg; }
+
+        /* --- 2. ART WORK SECTION --- */
+        .art-section { padding: 60px 0; background: #040914; }
+        .category-container { margin-bottom: 60px; }
+        .category-title {
+            text-align: center; font-size: 1.8rem; color: #38bdf8;
+            margin-bottom: 20px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase;
+        }
+        .marquee-wrapper { overflow: hidden; white-space: nowrap; width: 100%; position: relative; padding: 10px 0; }
+        .marquee-track {
+            display: inline-flex; gap: 20px; padding-left: 20px;
+            animation: scroll 120s linear infinite;
+        }
+        .art-card {
+            width: 320px; height: 200px; flex-shrink: 0; border-radius: 12px;
+            overflow: hidden; cursor: pointer; border: 2px solid #1e293b;
+        }
+        .art-card img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+        @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* --- LIGHTBOX --- */
+        .lightbox {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(4, 9, 20, 0.95); display: flex; justify-content: center; align-items: center;
+            z-index: 2000; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; backdrop-filter: blur(8px);
+        }
+        .lightbox.active { opacity: 1; pointer-events: all; }
+        .lightbox img { max-width: 90vw; max-height: 90vh; border-radius: 8px; transform: scale(0.9); transition: transform 0.3s ease; }
+        .lightbox.active img { transform: scale(1); }
+        .close-btn { position: absolute; top: 30px; right: 40px; color: #f8fafc; font-size: 40px; cursor: pointer; }
+
+        /* --- 3. CLIENT FEEDBACK SECTION --- */
+        .feedback-section { padding: 80px 5%; background-color: #0b1120; }
+        .feedback-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+        .feedback-card { background-color: #040914; padding: 30px; border-radius: 15px; border: 1px solid #1e293b; text-align: center; }
+        .feedback-card img { width: 80px; height: 80px; border-radius: 50%; margin-bottom: 15px; border: 3px solid #38bdf8; object-fit: cover; }
+        .stars { color: #fbbf24; font-size: 1.2rem; margin-bottom: 10px; }
+        .feedback-text { color: #94a3b8; font-style: italic; font-size: 0.95rem; }
+        .client-name { margin-top: 15px; font-weight: bold; color: #f8fafc; }
+
+        /* --- 4. ABOUT US SECTION --- */
+        .about-section { padding: 80px 5%; background-color: #040914; text-align: center; }
+        .about-content { max-width: 800px; margin: 0 auto; color: #94a3b8; font-size: 1.1rem; }
+        .about-content strong { color: #38bdf8; }
+        .about-content p { margin-bottom: 20px; }
+
+        /* --- 5. COMMISSION FORM --- */
+        .commission-section { padding: 80px 5%; background: linear-gradient(0deg, #0b1120 0%, #040914 100%); }
+        .commission-form { max-width: 700px; margin: 0 auto; background-color: #0b1120; padding: 40px; border-radius: 15px; border: 1px solid #1e293b; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; color: #cbd5e1; font-weight: 500; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 15px; background-color: #040914; border: 1px solid #334155; color: #f8fafc; border-radius: 8px; font-size: 1rem; }
+        .submit-btn { width: 100%; padding: 15px; background: #2563eb; color: #fff; font-size: 1.1rem; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; }
+
+        /* --- 6. ARTIST TICKER SECTION --- */
+        .ticker-header { text-align: center; background: #38bdf8; padding-top: 15px; color: #040914; font-weight: 900; font-size: 1.2rem; letter-spacing: 1px; text-transform: uppercase; }
+        .artist-ticker { background-color: #38bdf8; color: #040914; padding: 10px 0 15px; overflow: hidden; white-space: nowrap; position: relative; border-bottom: 4px solid #0b1120; }
+        .ticker-track { display: inline-block; animation: tickerScroll 60s linear infinite; font-size: 1.1rem; font-weight: bold; }
+        .ticker-item { display: inline-block; margin-right: 50px; }
+        @keyframes tickerScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* ========================================= */
+        /* --- MOBILE RESPONSIVENESS (THE FIX) --- */
+        /* ========================================= */
+        @media (max-width: 768px) {
+            
+            /* 1. HAMBURGER MENU SETTINGS */
+            .hamburger { display: flex; }
+            .desktop-hire { display: none; }
+            .mobile-hire { display: inline-block; margin-top: 15px; }
+            
+            .nav-links {
+                position: absolute; top: 100%; left: 0; width: 100%;
+                background: rgba(4, 9, 20, 0.98);
+                flex-direction: column; align-items: center;
+                padding: 0; max-height: 0; overflow: hidden;
+                transition: max-height 0.4s ease-in-out, padding 0.4s ease-in-out;
+            }
+            .nav-links.active { max-height: 400px; padding: 20px 0; }
+            
+            /* 2. HERO SECTION TEXT UPAR KAREIN */
+            .hero { flex-direction: column; padding-top: 40px; text-align: center; height: auto; }
+            .hero-content { margin-bottom: 10px; z-index: 10; width: 100%; }
+            .hero-content h1 { font-size: 2.5rem; }
+            .hero-content p { font-size: 1rem; margin: 15px auto; }
+            
+            /* 3. HERO PICTURES FIX (Line mein 1 sath, aur floating ON) */
+            .hero-visuals { 
+                height: 220px; margin-top: 20px; padding-bottom: 20px;
+                display: flex; justify-content: center; align-items: center; 
+                gap: 8px; width: 100%; 
+            }
+            .glow-bg { width: 250px; height: 250px; top: 10%; }
+            
+            /* Cards ek line mein honge aur screen se bahar nahi nikalenge */
+            .floating-card {
+                position: relative !important; 
+                left: auto !important; right: auto !important; top: auto !important; bottom: auto !important;
+                width: 95px; height: 130px; margin: 0;
+            }
+            
+            /* Mobile ke hisaab se halki floating animation taake apas mein takrayen nahi */
+            .card-1 {
+                --rot: -4deg; 
+                animation: float 4s ease-in-out infinite !important;
+            }
+            .card-2 { 
+                width: 110px; height: 150px; z-index: 5; 
+                --rot: 0deg; /* Alivia wali pic seedhi rahegi beech mein */
+                animation: float 5s ease-in-out infinite reverse !important;
+            } 
+            .card-3 {
+                --rot: 4deg;
+                animation: float 4.5s ease-in-out infinite !important;
+            }
+            .card-label { font-size: 0.55rem; padding: 4px 0; }
+
+            /* 4. GALLERY CARDS FIX (Size chota karein taake theek scroll hon) */
+            .art-card { width: 180px; height: 120px; } 
+            .marquee-track { gap: 10px; padding-left: 10px; }
+            h2 { font-size: 1.8rem; margin-bottom: 25px; }
+            .category-title { font-size: 1.3rem; margin-bottom: 15px; }
+            .category-container { margin-bottom: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">AMAFH <span>WEBTECH</span></div>
+        
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <div class="nav-links" id="nav-links">
+            <a href="#home">Home</a>
+            <a href="#logos">Logos</a>
+            <a href="#banners">Banners</a>
+            <a href="#emotes">Stream Assets</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#about">About Us</a>
+            <a href="#commission" class="hire-btn mobile-hire">Hire Our Studio</a>
+        </div>
+        <a href="#commission" class="hire-btn desktop-hire">Hire Our Studio</a>
+    </nav>
+
+    <header class="hero" id="home">
+        <div class="hero-content">
+            <h1>Level Up<br><span class="highlight">Your</span><br>Streaming</h1>
+            <p>A Unified Network of Digital Illustrators & Stream Tech Specialists.</p>
+            <a href="#logos" class="explore-btn">Explore Work</a>
+        </div>
+        <div class="hero-visuals">
+            <div class="glow-bg"></div>
+            <div class="floating-card card-1">
+                <img src="IMG_4733.png" alt="Artist 1">
+                <div class="card-label"> ANNIE JAMES</div>
+            </div>
+            <div class="floating-card card-2">
+                <img src="IMG_4734.jpg" alt="Artist 2">
+                <div class="card-label">Alivia</div>
+            </div>
+            <div class="floating-card card-3">
+                <img src="IMG_4735.jpg" alt="Artist 3">
+                <div class="card-label">Eleanor</div>
+            </div>
+        </div>
+    </header>
+
+    <section class="art-section" id="portfolio-container">
+        <h2>Our <span>Masterpieces</span></h2>
+    </section>
+
+    <div class="lightbox" id="lightbox">
+        <span class="close-btn" id="close-lightbox">&times;</span>
+        <img id="lightbox-img" src="" alt="Fullscreen view">
+    </div>
+
+    <section class="feedback-section" id="reviews">
+        <h2>Client <span>Feedback</span></h2>
+        <div class="feedback-grid">
+            <div class="feedback-card">
+                <img src="LOGO/IMG_6159.JPG.jpeg" alt="Client 1">
+                <div class="stars">★★★★★</div>
+                <p class="feedback-text">"I want to thank Annie James and Amafh for making my all streaming stuffs They always do such a great job! Highly recommend AMAFH!"</p>
+                <div class="client-name">- 00_ryoko_tatsu.</div>
+            </div>
+            <div class="feedback-card">
+                <img src="DLZi-nMk_400x400.jpg" alt="Client 2">
+                <div class="stars">★★★★★</div>
+                <p class="feedback-text">"s/o Brisa_vt n Amafh again for the crazy commission! quality work, good communication and always on time! 😁😈."</p>
+                <div class="client-name">- RookyCoyote</div>
+            </div>
+            <div class="feedback-card">
+                <img src="JbXJ3J5f_400x400.jpg" alt="Client 3">
+                <div class="stars">★★★★★</div>
+                <p class="feedback-text">"Vianne morel and their whole theam did everything for me and honestly I'm really happy with them and Emotes turned out exactly how I imagined. My community loves using them in chat always recommend AMAFH! "</p>
+                <div class="client-name">- Salzling210'</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section" id="about">
+        <h2>About <span>Us</span></h2>
+        <div class="about-content">
+            <p>At <strong>AMAFH WEBTECH</strong>, we believe that every brand, content creator, and streamer deserves a striking and unique visual identity. We are an elite collective of digital artists, graphic designers, and branding experts dedicated to turning your ideas into masterpieces.</p>
+            <p>Whether you need a high-end esports logo, engaging stream assets, or a complete brand overhaul, our studio ensures top-tier quality, creativity, and flawless execution. Let us help you build a brand that stands out in the digital world.</p>
+        </div>
+    </section>
+
+    <section class="commission-section" id="commission">
+        <h2>Commission <span>Form</span></h2>
+        <form class="commission-form">
+            <div class="form-group">
+                <label for="name">Your Name / Alias</label>
+                <input type="text" id="name" placeholder="Enter your name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="Enter your email" required>
+            </div>
+            <div class="form-group">
+                <label for="service">Select Service</label>
+                <select id="service" required>
+                    <option value="">-- Choose an option --</option>
+                    <option value="logo">Logo Design</option>
+                    <option value="banner">Stream Banner</option>
+                    <option value="emotes">Emotes Package</option>
+                    <option value="artscene">Art Scene / Illustration</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="details">Project Details & Requirements</label>
+                <textarea id="details" rows="5" placeholder="Tell us about your ideas, colors, references..." required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Submit Commission Request</button>
+        </form>
+    </section>
+
+    <div class="ticker-header">MEET OUR ELITE NETWORK</div>
+    <div class="artist-ticker">
+        <div class="ticker-track" id="artist-track"></div>
+    </div>
+    
+    <script>
+        // --- 1. DYNAMIC GALLERY DATA ---
+        const portfolioData = [
+            { 
+                id: 'logos', 
+                name: 'Esports & Brand Logos', 
+                images: [
+                    "LOGO/IMG_4733.png", "LOGO/IMG_7326.JPG.jpeg", "LOGO/IMG_3302.JPG.jpeg", "LOGO/IMG_5292.JPG.jpeg", 
+                    "LOGO/IMG_7377.JPG.jpeg", "LOGO/IMG_3301.JPG.jpeg", "LOGO/IMG_7395.JPG.jpeg", "LOGO/IMG_2366.png",
+                    "LOGO/IMG_2472.png", "LOGO/IMG_2928.JPG.jpeg", "LOGO/1000214398.jpg.jpeg", "LOGO/IMG_3297.JPG.jpeg",
+                    "LOGO/1000214402.jpg.jpeg", "LOGO/1000131518.jpg.jpeg", "LOGO/21144.jpg.jpeg"
+                ] 
+            },
+            { 
+                id: 'banners', 
+                name: 'Stream Banners', 
+                images: [
+                    "BANNER/IMG_47333.png", "BANNER/IMG_3298.JPG.jpeg", "BANNER/IMG_3303.png", "BANNER/IMG_0387.JPG.jpeg",
+                    "BANNER/IMG_4732.png", "BANNER/IMG_7869.jpeg", "BANNER/IMG_2712.png", "BANNER/1000160702.jpg.jpeg",
+                    "BANNER/1000131519.jpg.jpeg", "BANNER/IMG_2994.JPG.jpeg", "BANNER/IMG_3294.JPG.jpeg", "BANNER/IMG_3295.JPG.jpeg",
+                    "BANNER/IMG_3304.png", "BANNER/1000131523.jpg.jpeg", "BANNER/IMG_5329.JPG.jpeg"
+                ] 
+            },
+             { 
+                id: '2d models', 
+                name: '2D VTUBER MODELS', 
+                images: [
+                    "2DVTUBER/IMG_1242.JPG.jpeg",
+                    "2DVTUBER/IMG_932.jpeg",
+                    "2DVTUBER/IMG_4563.jpeg",
+                    "2DVTUBER/IMG_7654.jpeg",
+                    "2DVTUBER/IMG_9170.png",
+                    "2DVTUBER/1000136991.jpg.jpeg",
+                    "2DVTUBER/IMG_8298.JPG.jpeg",
+                    "2DVTUBER/IMG_9187.png.",
+                    "2DVTUBER/IMG_9168.png.",
+                    "2DVTUBER/IMG_8300.JPG.jpeg",
+                    "2DVTUBER/IMG_5336.JPG.jpeg",
+                    "2DVTUBER/IMG_7469.png",
+                    "2DVTUBER/1000065927.jpg.jpeg",
+                    "2DVTUBER/IMG_2764.png",
+                    "2DVTUBER/36272.png"
+                ] 
+            },
+             { 
+                id: '3d models', 
+                name: '3D VTUBER MODEL', 
+                images: [
+                    "3DVTUBER/1000067359.jpg.jpeg", "3DVTUBER/1000067356.jpg.jpeg", "3DVTUBER/1000162216.jpg.jpeg", "3DVTUBER/1000131503.jpg.jpeg",
+                    "3DVTUBER/1000172765.jpg.jpeg", "3DVTUBER/IMG_3314.png", "3DVTUBER/18332.png", "3DVTUBER/22529.png",
+                    "3DVTUBER/IMG_2956.JPG.jpeg", "3DVTUBER/IMG_2954.JPG.jpeg", "3DVTUBER/1000237134.jpg.jpeg", "3DVTUBER/IMG_3076.png",
+                    "3DVTUBER/IMG_2957.JPG.jpeg", "3DVTUBER/22183.png", "3DVTUBER/IMG_9180.png"
+                ] 
+            },
+            { 
+                id: 'emotes', 
+                name: 'Twitch & Discord Emotes', 
+                images: [
+                    "EMOTES/IMAGE_7898.jpeg", "EMOTES/36250.jpg.jpeg", "EMOTES/9411.jpg.jpeg", "EMOTES/9361.jpg.jpeg",
+                    "EMOTES/36255.jpg.jpeg", "EMOTES/IMG_45432.jpeg", "EMOTES/1000184935.jpg.jpeg", "EMOTES/1000181234.jpg.jpeg",
+                    "EMOTES/1000181236.jpg.jpeg", "EMOTES/1000181235.jpg.jpeg", "EMOTES/1000074237.jpg.jpeg", "EMOTES/20260419_044428.jpg.jpeg",
+                    "EMOTES/9307.jpg.jpeg", "EMOTES/9391.jpg.jpeg", "EMOTES/IMG_12.jpeg"
+                ] 
+            },
+            { 
+                id: 'artscenes', 
+                name: 'Art Scenes & Refrence Sheet', 
+                images: [
+                    "ARTSCENES/1000066680.jpg.jpeg", "ARTSCENES/1000092248.jpg.jpeg", "ARTSCENES/IMG_1362.png", "ARTSCENES/IMG_6732.jpeg",
+                    "ARTSCENES/IMG_3317.JPG.jpeg", "ARTSCENES/1000066682.jpg.jpeg", "ARTSCENES/IMG_3320.JPG.jpeg", "ARTSCENES/IMG_3321.JPG.jpeg",
+                    "ARTSCENES/IMG_3318.JPG.jpeg", "ARTSCENES/IMG_9185.png", "ARTSCENES/1000200930.jpg.jpeg", "ARTSCENES/IMG_1776.JPG.jpeg",
+                    "ARTSCENES/1000195221.jpg.jpeg", "ARTSCENES/1000195221.jpg.jpeg", "ARTSCENES/IMG_7475.JPG.jpeg"
+                ] 
+            }
+        ];
+
+        // --- 2. DYNAMIC GALLERY BUILDER ---
+        const portfolioContainer = document.getElementById('portfolio-container');
+
+        portfolioData.forEach(cat => {
+            const catDiv = document.createElement('div');
+            catDiv.className = 'category-container';
+            catDiv.id = cat.id; 
+            
+            const title = document.createElement('div');
+            title.className = 'category-title';
+            title.innerText = cat.name;
+            catDiv.appendChild(title);
+
+            const marqueeWrapper = document.createElement('div');
+            marqueeWrapper.className = 'marquee-wrapper';
+
+            const marqueeTrack = document.createElement('div');
+            marqueeTrack.className = 'marquee-track';
+
+            let cardsHTML = '';
+            
+            cat.images.forEach((imgSrc, index) => {
+                cardsHTML += `
+                    <div class="art-card" onclick="openLightbox('${imgSrc}')">
+                        <img src="${imgSrc}" alt="${cat.name} ${index + 1}">
+                    </div>
+                `;
+            });
+
+            marqueeTrack.innerHTML = cardsHTML + cardsHTML + cardsHTML + cardsHTML; 
+            marqueeWrapper.appendChild(marqueeTrack);
+            catDiv.appendChild(marqueeWrapper);
+            portfolioContainer.appendChild(catDiv);
+        });
+
+        // --- 3. LIGHTBOX ---
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        
+        function openLightbox(src) {
+            lightboxImg.src = src;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden'; 
+        }
+
+        document.getElementById('close-lightbox').addEventListener('click', closeLightbox);
+        
+        lightbox.addEventListener('click', (e) => {
+            if(e.target === lightbox) closeLightbox();
+        });
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            setTimeout(() => { lightboxImg.src = ''; }, 300);
+        }
+
+        // --- 4. PARTNER ARTIST TICKER ---
+        const artists = [
+            "Sleepy_amaya", "haydee4luna", "Cute_LamyVt", "Biancavt5", "Henley_vt", 
+            "Daisie_Vtuber", "Perla_vt3", "Lunavtuber001", "Raora_annaVT", "Caterina_vt",
+            "virtuoso1190", "Paisley_pinki", "Bambi_VT7", "Anya_78611", "Carol_Anne001",
+            "Chloe_vt3", "Jonatan_racing", "Tiffany_vt1", "Danya_VT", "Rosalia5Vt"
+        ];
+
+        const artistTrack = document.getElementById('artist-track');
+        let tickerHTML = '';
+        
+        artists.forEach(artist => {
+            tickerHTML += `<span class="ticker-item">✦ Our Partner Artist: ${artist}</span>`;
+        });
+
+        artistTrack.innerHTML = tickerHTML + tickerHTML;
+
+        // --- 5. HAMBURGER MENU JAVASCRIPT ---
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+        
+        // Toggle menu jab hamburger pe click ho
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        
+        // Jab kisi link pe click ho toh menu khud band ho jaye
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+        
+    </script>
+</body>
+</html>
